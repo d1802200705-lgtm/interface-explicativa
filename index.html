@@ -4,126 +4,286 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>interface-explicativa</title>
+    <title>interface-explicativa "web"</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <style>
-        .caja1 {
-            background-color: yellow;
-            height: 150px;
+        :root {
+            --img-superior: url("imagens/fondoarriba.jpg");
+            --img-fondo: url("imagens/fondo\ ultimate.avif");
+            --img-inferior: url("imagens/fondoabajo.jpg");
+
+
+            --color-botones: #E94E1B;
+            --color-botones-hover: #573028;
         }
 
-        .caja2 {
-            background-color: green;
-            height: 900px;
+
+        html {
+            scroll-behavior: smooth;
         }
 
-        .caja3 {
-            background-color: red;
-            height: 900px;
+
+        .botonera {
+            position: sticky;
+            top: 1rem;
         }
 
-        .caja4 {
-            background-color: orange;
-            height: 900px;
+
+        .botonera .btn-primary {
+            --bs-btn-color: #fff;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-active-color: #fff;
+            --bs-btn-bg: var(--color-botones);
+            --bs-btn-border-color: var(--color-botones);
+            --bs-btn-hover-bg: var(--color-botones-hover);
+            --bs-btn-hover-border-color: var(--color-botones-hover);
+            --bs-btn-active-bg: var(--color-botones-hover);
+            --bs-btn-active-border-color: var(--color-botones-hover);
+        }
+
+        .seccion-pdf {
+            scroll-margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+
+        .seccion-pdf h2 {
+            color: #fff;
+        }
+
+
+        .fondo-principal {
+            background-color: #f1e4c8;
+            background-image: var(--img-fondo);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+
+
+        .franja {
+            min-height: clamp(150px, 16vw, 280px);
+            background-color: #e9ecef;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+
+        .franja-superior {
+            background-image: var(--img-superior);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-inline: 1.5rem;
+        }
+
+
+        .nombre-franja {
+            margin: 0;
+            color: #fff;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+        }
+
+        .profesion-franja {
+            margin: 0.15rem 0 0;
+            color: #fff;
+            font-weight: 200;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            letter-spacing: 0.12em;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+        }
+
+
+        .franja-inferior {
+            background-image: var(--img-inferior);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-inline: 1.5rem;
+        }
+
+
+        .contacto {
+            color: #fff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+        }
+
+
+        .contacto .etiqueta {
+            color: var(--color-botones);
+            font-weight: 600;
+        }
+
+
+        .contacto a {
+            color: white;
+            text-decoration: white;
+        }
+
+        .contacto a:hover {
+            text-decoration: white;
         }
     </style>
 </head>
 
 <body>
-    <h1>
-        <div class="text-center">Fases de Produccion</div>
-    </h1>
 
     <div class="container-fluid">
 
+        <!-- ================= FRANJA SUPERIOR ================= -->
         <div class="row">
-            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-x1-12 col-xx1-12 caja1">
-                <!-- As a link -->
-<nav class="navbar bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Duvan Cantor</a>
-  </div>
-</nav>
+            <div class="col-12 franja franja-superior">
+                <h1 class="nombre-franja">Duvan Cantor</h1>
+                <p class="profesion-franja">Diseñador Gráfico</p>
             </div>
         </div>
 
-        <div class="row">
+        <!-- ================= FONDO PRINCIPAL ================= -->
+        <div class="row fondo-principal">
+
+            <!-- ================= BOTONERA ================= -->
             <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-x1-3 col-xx1-3 caja2">
-                <div class="btn-group-vertical" role="group" aria-label="Vertical button group">
-  <div class="btn-group" role="group">
-    <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-      Dropdown
-    </button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-    </ul>
-  </div>
-  <button type="button" class="btn btn-primary">Button</button>
-  <button type="button" class="btn btn-primary">Button</button>
-  <div class="btn-group dropstart" role="group">
-    <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-      Dropdown
-    </button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-    </ul>
-  </div>
-  <div class="btn-group dropend" role="group">
-    <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-      Dropdown
-    </button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-    </ul>
-  </div>
-  <div class="btn-group dropup" role="group">
-    <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-      Dropdown
-    </button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
-    </ul>
-  </div>
-</div>
+                <div class="btn-group-vertical botonera" role="group" aria-label="Fases de producción">
+                    <a href="#pdf-investigacion" class="btn btn-primary">Investigacion</a>
+                    <a href="#pdf-brief" class="btn btn-primary">Brief</a>
+                    <a href="#pdf-concepto" class="btn btn-primary">Creacion de Concepto</a>
+                    <a href="#pdf-producto" class="btn btn-primary">Producto</a>
+                    <a href="#pdf-bocetos" class="btn btn-primary">Bocetos sketch</a>
+                    <a href="#pdf-wireframe" class="btn btn-primary">Wireframe</a>
+                    <a href="#pdf-mockups" class="btn btn-primary">Mockups</a>
+                    <a href="#pdf-prototipos" class="btn btn-primary">Prototipos</a>
+                    <a href="#pdf-manual-marca" class="btn btn-primary">Manual de Marca</a>
+                    <a href="#pdf-personaje" class="btn btn-primary">Diseño de Personaje</a>
+                    <a href="#pdf-web" class="btn btn-primary">Prototipo web Diseñador</a>
+                </div>
             </div>
-            
+
+
             <div class="col-9 col-sm-9 col-md-9 col-lg-9 col-x1-9 col-xx1-9 caja3">
-                viewport
+
+                <!-- 1. INVESTIGACION -->
+                <section id="pdf-investigacion" class="seccion-pdf">
+                    <h2 class="h4">Investigacion</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/Informe_5_Marcas_Personales (1).pdf" width="100%" height="600px"
+                        title="Investigacion" style="border: none;"></iframe>
+                </section>
+
+                <!-- 2. BRIEF -->
+                <section id="pdf-brief" class="seccion-pdf">
+                    <h2 class="h4">Brief</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/Brief marca personal.pdf" width="100%" height="600px" title="Brief"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 3. CREACION DE CONCEPTO -->
+                <section id="pdf-concepto" class="seccion-pdf">
+                    <h2 class="h4">Creacion de Concepto</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/concepto.pdf" width="100%" height="600px" title="Creacion de Concepto"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 4. PRODUCTO -->
+                <section id="pdf-producto" class="seccion-pdf">
+                    <h2 class="h4">Producto</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/producto.pdf" width="100%" height="600px" title="Producto"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 5. BOCETOS SKETCH -->
+                <section id="pdf-bocetos" class="seccion-pdf">
+                    <h2 class="h4">Bocetos sketch</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/bocetos.pdf" width="100%" height="600px" title="Bocetos sketch"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 6. WIREFRAME -->
+                <section id="pdf-wireframe" class="seccion-pdf">
+                    <h2 class="h4">Wireframe</h2>
+                    <!--PDF-->
+
+                    <iframe src="pdfs/wireframe.pdf" width="100%" height="600px" title="Wireframe"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 7. MOCKUPS -->
+                <section id="pdf-mockups" class="seccion-pdf">
+                    <h2 class="h4">Mockups</h2>
+                    <!--PDF-->
+
+                    <iframe src="pdfs/mockups.pdf" width="100%" height="600px" title="Mockups"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 8. PROTOTIPOS -->
+                <section id="pdf-prototipos" class="seccion-pdf">
+                    <h2 class="h4">Prototipos</h2>
+                    <!--PDF-->
+
+                    <iframe src="pdfs/prototipos.pdf" width="100%" height="600px" title="Prototipos"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 9. MANUAL DE MARCA -->
+                <section id="pdf-manual-marca" class="seccion-pdf">
+                    <h2 class="h4">Manual de Marca</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/Manual de Marca personal.pdf" width="100%" height="600px" title="Manual de Marca"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 10. DISEÑO DE PERSONAJE -->
+                <section id="pdf-personaje" class="seccion-pdf">
+                    <h2 class="h4">Diseño de Personaje</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/personaje.pdf" width="100%" height="600px" title="Diseño de Personaje"
+                        style="border: none;"></iframe>
+                </section>
+
+                <!-- 11. PROTOTIPO WEB DISEÑADOR -->
+                <section id="pdf-web" class="seccion-pdf">
+                    <h2 class="h4">Prototipo web Diseñador</h2>
+                    <!--PDF-->
+                    <iframe src="pdfs/prototipo-web.pdf" width="100%" height="600px" title="Prototipo web Diseñador"
+                        style="border: none;"></iframe>
+                </section>
+
             </div>
         </div>
 
+        <!-- ================= FRANJA INFERIOR ================= -->
         <div class="row">
-            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-x1-12 col-xx1-12 caja4">
-                SOY FOOTER
+            <div class="col-12 franja franja-inferior">
+                <div class="contacto text-end">
+                    <p class="mb-1 etiqueta">Contacto</p>
+                    <p class="mb-1"><span class="etiqueta">Correo:</span> <a
+                            href="mailto:d1802200705@gmail.com">d1802200705@gmail.com</a></p>
+                    <p class="mb-1"><span class="etiqueta">Teléfono:</span> <a href="tel:+573212244699">321-224-4699</a>
+                    </p>
+                    <p class="mb-0"><span class="etiqueta">Instagram:</span> <a
+                            href="https://www.instagram.com/duvan_cr02" target="_blank" rel="noopener">@duvan_cr02</a>
+                    </p>
+                </div>
             </div>
         </div>
 
     </div>
-</body>
 
-
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-    crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>

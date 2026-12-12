@@ -132,47 +132,49 @@
             text-decoration: white;
         }
 
-        /* ===== Adaptable a tablet y celular (computador no cambia) ===== */
-        .enlace-pdf {
-            color: #fff;
-            font-size: .85rem;
-        }
-
-        /* Tablet y celular */
-        @media (max-width: 991.98px) {
-            .fondo-principal {
-                background-attachment: scroll; /* "fixed" no funciona en celulares */
-            }
-        }
-
-        /* Celular */
+        /* ===== Adaptable a celular (tablet y computador no cambian) ===== */
         @media (max-width: 767.98px) {
+            .fondo-principal {
+                background-attachment: scroll;
+            }
+
+            .caja2 {
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+
             .botonera {
+                position: static;
                 width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: .5rem;
             }
 
-            .botonera .btn {
-                font-size: .72rem;
-                padding: .5rem .3rem;
-                overflow-wrap: anywhere;
-            }
-
-            .seccion-pdf h2 {
-                font-size: 1.05rem;
-            }
-
-            .seccion-pdf iframe {
-                height: 65vh;
-                min-height: 320px;
+            .botonera > .btn {
+                flex: 1 1 auto;
+                border-radius: .375rem !important;
             }
 
             .franja-inferior {
-                padding-inline: .75rem;
+                justify-content: center;
+                padding-block: 1rem;
             }
 
             .contacto {
-                font-size: .75rem;
+                text-align: center !important;
+                font-size: .85rem;
                 overflow-wrap: anywhere;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            .fondo-principal {
+                background-attachment: scroll;
+            }
+
+            .botonera .btn {
+                font-size: .85rem;
             }
         }
     </style>
@@ -194,7 +196,7 @@
         <div class="row fondo-principal">
 
             <!-- ================= BOTONERA ================= -->
-            <div class="col-4 col-sm-3 caja2">
+            <div class="col-12 col-md-3 caja2">
                 <div class="btn-group-vertical botonera" role="group" aria-label="Fases de producción">
                     <a href="#pdf-investigacion" class="btn btn-primary">Investigacion</a>
                     <a href="#pdf-brief" class="btn btn-primary">Brief</a>
@@ -211,7 +213,7 @@
             </div>
 
 
-            <div class="col-8 col-sm-9 caja3">
+            <div class="col-12 col-md-9 caja3">
 
                 <!-- 1. INVESTIGACION -->
                 <section id="pdf-investigacion" class="seccion-pdf">
@@ -219,7 +221,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/Informe_5_Marcas_Personales (1).pdf" width="100%" height="600px"
                         title="Investigacion" style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/Informe_5_Marcas_Personales (1).pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 2. BRIEF -->
@@ -228,7 +229,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/Brief marca personal.pdf" width="100%" height="600px" title="Brief"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/Brief marca personal.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 3. CREACION DE CONCEPTO -->
@@ -237,7 +237,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/concepto.pdf" width="100%" height="600px" title="Creacion de Concepto"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/concepto.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 4. PRODUCTO -->
@@ -246,7 +245,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/producto.pdf" width="100%" height="600px" title="Producto"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/producto.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 5. BOCETOS SKETCH -->
@@ -255,7 +253,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/Bocetosskache.pdf" width="100%" height="600px" title="Bocetos sketch"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/Bocetosskache.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 6. WIREFRAME -->
@@ -265,7 +262,6 @@
 
                     <iframe src="pdfs/Ficha técnica personaje .pdf" width="100%" height="600px" title="Wireframe"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/Ficha técnica personaje .pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 7. MOCKUPS -->
@@ -275,7 +271,6 @@
 
                     <iframe src="pdfs/mockups.pdf" width="100%" height="600px" title="Mockups"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/mockups.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 8. PROTOTIPOS -->
@@ -285,7 +280,6 @@
 
                     <iframe src="pdfs/prototipos.pdf" width="100%" height="600px" title="Prototipos"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/prototipos.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 9. MANUAL DE MARCA -->
@@ -294,7 +288,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/Manual de Marca personal.pdf" width="100%" height="600px" title="Manual de Marca"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/Manual de Marca personal.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 10. DISEÑO DE PERSONAJE -->
@@ -303,7 +296,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/Skache de Personaje.pdf" width="100%" height="600px" title="Diseño de Personaje"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/Skache de Personaje.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
                 <!-- 11. PROTOTIPO WEB DISEÑADOR -->
@@ -312,7 +304,6 @@
                     <!--PDF-->
                     <iframe src="pdfs/prototipo-web.pdf" width="100%" height="600px" title="Prototipo web Diseñador"
                         style="border: none;"></iframe>
-                    <p class="d-lg-none mt-1"><a class="enlace-pdf" href="pdfs/prototipo-web.pdf" target="_blank" rel="noopener">Abrir PDF en otra pestaña</a></p>
                 </section>
 
             </div>

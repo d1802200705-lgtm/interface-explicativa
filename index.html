@@ -132,44 +132,47 @@
             text-decoration: white;
         }
 
-        /* ===== celular, tablet y computador ===== */
-        .seccion-pdf iframe {
-            height: 70vh;
-            min-height: 400px;
-        }
-
+        /* ===== Adaptable a tablet y celular (computador no cambia) ===== */
         .enlace-pdf {
             color: #fff;
+            font-size: .85rem;
         }
 
+        /* Tablet y celular */
         @media (max-width: 991.98px) {
             .fondo-principal {
-                background-attachment: scroll;
+                background-attachment: scroll; /* "fixed" no funciona en celulares */
             }
         }
 
+        /* Celular */
         @media (max-width: 767.98px) {
             .botonera {
-                position: static;
                 width: 100%;
-                flex-direction: row;
-                flex-wrap: wrap;
-                gap: .5rem;
-                margin-top: .75rem;
-                margin-bottom: .75rem;
             }
 
-            .botonera > .btn {
-                flex: 1 1 auto;
-                border-radius: .375rem !important;
+            .botonera .btn {
+                font-size: .72rem;
+                padding: .5rem .3rem;
+                overflow-wrap: anywhere;
             }
 
-            .contacto {
-                text-align: center !important;
+            .seccion-pdf h2 {
+                font-size: 1.05rem;
+            }
+
+            .seccion-pdf iframe {
+                height: 65vh;
+                min-height: 320px;
             }
 
             .franja-inferior {
-                justify-content: center;
+                padding-inline: .75rem;
+            }
+
+            .contacto {
+                font-size: .75rem;
+                overflow-wrap: anywhere;
             }
         }
     </style>
@@ -191,7 +194,7 @@
         <div class="row fondo-principal">
 
             <!-- ================= BOTONERA ================= -->
-            <div class="col-12 col-md-4 col-lg-3 caja2">
+            <div class="col-4 col-sm-3 caja2">
                 <div class="btn-group-vertical botonera" role="group" aria-label="Fases de producción">
                     <a href="#pdf-investigacion" class="btn btn-primary">Investigacion</a>
                     <a href="#pdf-brief" class="btn btn-primary">Brief</a>
@@ -208,7 +211,7 @@
             </div>
 
 
-            <div class="col-12 col-md-8 col-lg-9 caja3">
+            <div class="col-8 col-sm-9 caja3">
 
                 <!-- 1. INVESTIGACION -->
                 <section id="pdf-investigacion" class="seccion-pdf">

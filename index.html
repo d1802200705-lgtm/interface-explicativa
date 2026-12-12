@@ -132,49 +132,74 @@
             text-decoration: white;
         }
 
-        /* ===== Adaptable a celular (tablet y computador no cambian) ===== */
-        @media (max-width: 767.98px) {
+        /* ===== Adaptable a celular y tablet (computador no cambia) ===== */
+        @media (max-width: 991.98px) {
             .fondo-principal {
-                background-attachment: scroll;
+                background-attachment: scroll; /* "fixed" no funciona en celulares */
             }
+        }
 
-            .caja2 {
-                padding-top: 1rem;
-                padding-bottom: 1rem;
+        /* Tablet */
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            .botonera .btn {
+                font-size: .85rem;
+            }
+        }
+
+        /* Celular: mismo diseño (menú a la izquierda, PDFs a la derecha) pero compacto */
+        @media (max-width: 767.98px) {
+            .caja2,
+            .caja3 {
+                padding-left: .25rem;
+                padding-right: .25rem;
             }
 
             .botonera {
-                position: static;
+                top: .5rem;
                 width: 100%;
-                flex-direction: row;
-                flex-wrap: wrap;
-                gap: .5rem;
             }
 
-            .botonera > .btn {
-                flex: 1 1 auto;
-                border-radius: .375rem !important;
+            .botonera .btn {
+                font-size: .62rem;
+                line-height: 1.15;
+                padding: .4rem .15rem;
+                overflow-wrap: anywhere;
+            }
+
+            .seccion-pdf {
+                scroll-margin-top: .5rem;
+                margin-bottom: 1rem;
+            }
+
+            .seccion-pdf h2 {
+                font-size: .9rem;
+            }
+
+            .seccion-pdf iframe {
+                height: 70vh;
+                min-height: 320px;
             }
 
             .franja-inferior {
-                justify-content: center;
-                padding-block: 1rem;
+                padding-inline: .75rem;
             }
 
             .contacto {
-                text-align: center !important;
-                font-size: .85rem;
+                font-size: .7rem;
                 overflow-wrap: anywhere;
             }
         }
 
-        @media (min-width: 768px) and (max-width: 991.98px) {
-            .fondo-principal {
-                background-attachment: scroll;
+        /* ===== Imágenes de las franjas: en tablet y celular se escalan completas ===== */
+        @media (max-width: 991.98px) {
+            .franja-superior {
+                min-height: 0;
+                aspect-ratio: var(--ar-superior, 16 / 5);
             }
 
-            .botonera .btn {
-                font-size: .85rem;
+            .franja-inferior {
+                min-height: 0;
+                aspect-ratio: var(--ar-inferior, 16 / 5);
             }
         }
     </style>
@@ -196,7 +221,7 @@
         <div class="row fondo-principal">
 
             <!-- ================= BOTONERA ================= -->
-            <div class="col-12 col-md-3 caja2">
+            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 col-xxl-3 caja2">
                 <div class="btn-group-vertical botonera" role="group" aria-label="Fases de producción">
                     <a href="#pdf-investigacion" class="btn btn-primary">Investigacion</a>
                     <a href="#pdf-brief" class="btn btn-primary">Brief</a>
@@ -213,7 +238,7 @@
             </div>
 
 
-            <div class="col-12 col-md-9 caja3">
+            <div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9 col-xxl-9 caja3">
 
                 <!-- 1. INVESTIGACION -->
                 <section id="pdf-investigacion" class="seccion-pdf">
@@ -330,6 +355,24 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous"></script>
+
+    <script>
+        /* Lee el tamaño real de las imágenes de las franjas y ajusta su proporción
+           para que en tablet y celular se vean completas (en computador no cambia nada). */
+        (function () {
+            var raiz = document.documentElement;
+            var estilos = getComputedStyle(raiz);
+            [["--img-superior", "--ar-superior"], ["--img-inferior", "--ar-inferior"]].forEach(function (par) {
+                var m = estilos.getPropertyValue(par[0]).match(/url\(\s*["']?([^"')]+)["']?\s*\)/);
+                if (!m) return;
+                var img = new Image();
+                img.onload = function () {
+                    raiz.style.setProperty(par[1], img.naturalWidth + " / " + img.naturalHeight);
+                };
+                img.src = m[1];
+            });
+        })();
+    </script>
 </body>
 
 </html>
